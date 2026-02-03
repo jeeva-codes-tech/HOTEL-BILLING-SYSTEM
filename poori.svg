@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="18%" cy="22%" r="85%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="520" rx="44" fill="#0f1630"/>
+  <rect x="24" y="24" width="852" height="472" rx="40" fill="url(#bg)" opacity="0.92"/>
+  <circle cx="240" cy="180" r="180" fill="url(#glow)"/>
+  <circle cx="710" cy="370" r="220" fill="url(#glow)"/>
+  <g transform="translate(150,118)">
+    <circle cx="170" cy="190" r="115" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-opacity="0.25" stroke-width="6"/>
+    <circle cx="300" cy="230" r="95" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.22" stroke-width="6"/>
+    <circle cx="260" cy="170" r="125" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.18" stroke-width="6"/>
+    <path d="M120 230c60 50 220 80 350 10" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <text x="60" y="430" font-family="Segoe UI, Arial" font-size="78" font-weight="900" fill="#ffffff">Poori</text>
+  <text x="60" y="475" font-family="Segoe UI, Arial" font-size="28" font-weight="700" fill="#e8ecff" opacity="0.9">Click to add</text>
+</svg>

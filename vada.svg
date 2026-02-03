@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c55e" stop-opacity="0.60"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0.75"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="25%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="900" height="520" rx="44" fill="#0f1630"/>
+  <rect x="24" y="24" width="852" height="472" rx="40" fill="url(#bg)" opacity="0.92"/>
+  <circle cx="240" cy="180" r="180" fill="url(#glow)"/>
+  <circle cx="710" cy="370" r="220" fill="url(#glow)"/>
+  <g transform="translate(165,120)">
+    <ellipse cx="190" cy="190" rx="175" ry="120" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-opacity="0.25" stroke-width="6"/>
+    <ellipse cx="190" cy="190" rx="70" ry="48" fill="#0f1630" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.22" stroke-width="6"/>
+    <path d="M85 230c40 38 170 70 285 0" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <text x="60" y="430" font-family="Segoe UI, Arial" font-size="78" font-weight="900" fill="#ffffff">Vada</text>
+  <text x="60" y="475" font-family="Segoe UI, Arial" font-size="28" font-weight="700" fill="#e8ecff" opacity="0.9">Click to add</text>
+</svg>

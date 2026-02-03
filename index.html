@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tea Shop Billing</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">₹</div>
+        <div class="brand__text">
+          <div class="brand__title">Tea Shop Billing</div>
+          <div class="brand__subtitle" id="clock">—</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button class="btn btn--ghost" id="btnManageMenu" type="button">Manage Menu</button>
+        <button class="btn btn--ghost" id="btnSettings" type="button">Shop Settings</button>
+        <button class="btn btn--ghost" id="btnClear" type="button" title="Clear cart">Clear</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Menu</h2>
+          <div class="panel__meta">
+            <input id="search" class="input" type="search" placeholder="Search items…" />
+          </div>
+        </div>
+        <div id="menuGrid" class="grid" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel panel--sticky">
+        <div class="panel__header">
+          <h2 class="panel__title">Bill</h2>
+          <div class="panel__meta">
+            <span class="badge" id="invoiceBadge">Invoice #—</span>
+          </div>
+        </div>
+
+        <div class="billMeta">
+          <label class="field">
+            <span class="field__label">Customer name (optional)</span>
+            <input id="customerName" class="input" type="text" placeholder="Customer" />
+          </label>
+          <label class="field">
+            <span class="field__label">Discount (₹)</span>
+            <input id="discount" class="input" type="number" min="0" step="1" value="0" />
+          </label>
+        </div>
+
+        <div id="cart" class="cart" aria-live="polite"></div>
+
+        <div class="totals">
+          <div class="totals__row">
+            <span>Subtotal</span>
+            <strong id="subtotal">₹0</strong>
+          </div>
+          <div class="totals__row">
+            <span>Discount</span>
+            <strong id="discountView">- ₹0</strong>
+          </div>
+          <div class="totals__row totals__row--grand">
+            <span>Total</span>
+            <strong id="grandTotal">₹0</strong>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--primary" id="btnPayNow" type="button">Pay Now</button>
+          <button class="btn" id="btnPrint" type="button">Print Bill</button>
+        </div>
+
+        <p class="hint">
+          Tip: click any item image to add it to the bill. Use +/− to change quantity, or remove to delete.
+        </p>
+      </aside>
+    </main>
+
+    <!-- PAY MODAL -->
+    <dialog class="modal" id="payModal" aria-labelledby="payTitle">
+      <div class="modal__header">
+        <h3 class="modal__title" id="payTitle">Payment</h3>
+        <button class="iconBtn" id="btnClosePay" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body">
+        <div class="payCard">
+          <div class="payCard__left">
+            <div class="qr" id="qrBox" aria-label="Payment code">
+              <div class="qr__fake">SHOP<br />CODE</div>
+            </div>
+            <div class="payCard__note">Use this code in your payment app.</div>
+          </div>
+          <div class="payCard__right">
+            <div class="payLine">
+              <span class="payLine__label">Pay to</span>
+              <strong class="payLine__value" id="shopNameView">My Tea Shop</strong>
+            </div>
+            <div class="payLine">
+              <span class="payLine__label">Shop code / UPI ID</span>
+              <code class="payLine__value" id="shopCodeView">—</code>
+            </div>
+            <div class="payLine">
+              <span class="payLine__label">Amount</span>
+              <strong class="payLine__value" id="payAmountView">₹0</strong>
+            </div>
+            <div class="payBtns">
+              <button class="btn" id="btnCopyPay" type="button">Copy payment text</button>
+              <button class="btn btn--primary" id="btnMarkPaid" type="button">Mark as Paid</button>
+            </div>
+            <div class="muted">
+              Note: This demo shows your shop code for the payment process. (No real online payment gateway here.)
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- MENU MANAGER MODAL -->
+    <dialog class="modal" id="menuModal" aria-labelledby="menuTitle">
+      <div class="modal__header">
+        <h3 class="modal__title" id="menuTitle">Manage Menu (CRUD)</h3>
+        <button class="iconBtn" id="btnCloseMenu" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body">
+        <form id="menuForm" class="form">
+          <input type="hidden" id="menuId" />
+          <div class="form__row">
+            <label class="field">
+              <span class="field__label">Item name</span>
+              <input id="menuName" class="input" type="text" required />
+            </label>
+            <label class="field">
+              <span class="field__label">Price (₹)</span>
+              <input id="menuPrice" class="input" type="number" min="0" step="1" required />
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">Image label (text shown on image)</span>
+            <input id="menuImgLabel" class="input" type="text" placeholder="e.g. Tea" />
+          </label>
+          <div class="form__actions">
+            <button class="btn btn--primary" id="btnSaveMenu" type="submit">Save</button>
+            <button class="btn btn--ghost" id="btnResetMenu" type="button">Reset form</button>
+            <button class="btn btn--danger" id="btnDeleteMenu" type="button" disabled>Delete item</button>
+          </div>
+        </form>
+
+        <div class="divider"></div>
+        <div id="menuAdminList" class="adminList" aria-live="polite"></div>
+      </div>
+    </dialog>
+
+    <!-- SHOP SETTINGS MODAL -->
+    <dialog class="modal" id="settingsModal" aria-labelledby="settingsTitle">
+      <div class="modal__header">
+        <h3 class="modal__title" id="settingsTitle">Shop Settings</h3>
+        <button class="iconBtn" id="btnCloseSettings" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body">
+        <form id="settingsForm" class="form">
+          <label class="field">
+            <span class="field__label">Shop name</span>
+            <input id="shopName" class="input" type="text" placeholder="My Tea Shop" />
+          </label>
+          <label class="field">
+            <span class="field__label">Shop code / UPI ID (shown during payment)</span>
+            <input id="shopCode" class="input" type="text" placeholder="myteashop@upi or SHOP-CODE-123" />
+          </label>
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit">Save settings</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- PRINT AREA -->
+    <section id="printArea" class="printArea" aria-hidden="true">
+      <div class="printCard">
+        <div class="printHeader">
+          <div>
+            <div class="printTitle" id="printShopName">My Tea Shop</div>
+            <div class="printSub">Billing receipt</div>
+          </div>
+          <div class="printMeta">
+            <div><span class="muted">Invoice:</span> <span id="printInvoice">—</span></div>
+            <div><span class="muted">Date:</span> <span id="printDate">—</span></div>
+            <div><span class="muted">Customer:</span> <span id="printCustomer">—</span></div>
+          </div>
+        </div>
+
+        <table class="printTable" aria-label="Bill items">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="right">Qty</th>
+              <th class="right">Rate</th>
+              <th class="right">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="printItems"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" class="right muted">Subtotal</td>
+              <td class="right" id="printSubtotal">₹0</td>
+            </tr>
+            <tr>
+              <td colspan="3" class="right muted">Discount</td>
+              <td class="right" id="printDiscount">- ₹0</td>
+            </tr>
+            <tr>
+              <td colspan="3" class="right strong">Total</td>
+              <td class="right strong" id="printTotal">₹0</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="printFooter">
+          <div class="muted">Payment code:</div>
+          <div class="mono" id="printPayCode">—</div>
+          <div class="muted">Thank you. Visit again.</div>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
